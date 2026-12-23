@@ -1,0 +1,39 @@
+name = "jsp-000678-lean"
+version = "1.0.0"
+defaultTargets = ["JSP000678", "Solution", "Challenge"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+warn.sorry = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "TauCeti"
+globs = ["TauCeti.*"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, maxSynthPendingDepth = 1 }
+
+[[lean_lib]]
+name = "PaperLib"
+globs = ["PaperLib.*"]
+
+[[lean_lib]]
+name = "JSP000678"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "verification"
+globs = ["verification.*"]
