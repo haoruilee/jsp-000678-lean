@@ -1,0 +1,50 @@
+version: v0.4
+project:
+  name: 'JSP-000678: Positive Lower Density of n + φ(n) (Erdős #822, GIL24)'
+  description: 'Clean-room Lean 4 (v4.36.0, pure 9-package Mathlib plus minimal vendored Apache-2.0
+    PaperLib/TauCeti slice) formalization proving that the set of integers of the form n + φ(n)
+    has positive lower natural density, resolving Erdős Problem #822 (JSP-000678). Follows
+    Gabdullin–Iudelevich–Luca (2024), Section 5.1.'
+  authors:
+  - haoruilee
+  responsible_maintainers:
+  - haoruilee
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A25
+  - 11N36
+  - 68V20
+sources:
+- title: Numbers of the form k+f(k)
+  authors:
+  - Mikhail R. Gabdullin
+  - Vitalii V. Iudelevich
+  - Florian Luca
+  type: paper
+  location: https://arxiv.org/abs/2306.16035
+  relationship: formalizes
+  note: 'J. Number Theory 262 (2024), 58-85 ([GIL24], Erdős Problem #822).'
+status:
+  scope: 'Complete unconditional proof of Erdos822.erdos_822 matching FormalConjectures/ErdosProblems/822.lean
+    verbatim, together with an unfolded pure-Mathlib semantic bridge.'
+  toolchain: leanprover/lean4:v4.36.0
+  target_theorems:
+  - Erdos822.erdos_822
+  - JSP000678Bridge.erdos_822_unfolded
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: AI coding agents under human direction and independent verification
+    prompting_notes: Directed, reviewed, and verified by @haoruilee; checked with Lean v4.36.0,
+      --trust=0 -DwarningAsError=true, and standard axioms only.
+review:
+  status: In progress pending Commit A lock and independent multi-kernel verification.
